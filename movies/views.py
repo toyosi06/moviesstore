@@ -58,6 +58,22 @@ def delete_review(request, id, review_id):
     review = get_object_or_404(Review, id=review_id, user=request.user)
     review.delete()
     return redirect('movies.show', id=id)
+
+
+@login_required 
+def initiate_review(request, id, review_id):
+    if request.method == 'GET':
+        review = get_object_or_404(Review, id=review_id, user=request.user)
+        template_data ={}
+        template_data['title'] = "Report Review"
+        template_data['review'] = review
+        template_data['movie'] = review.movie
+        return render(request, 'movies/confirm_report.html', {'template_data': template_data})
+    
+    review = get_object_or_404(Review, id=review_id, user=request.user)
+    review.delete()
+    return redirect('movies.show', id=id)
+
     
 
 
